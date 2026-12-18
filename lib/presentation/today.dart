@@ -126,11 +126,18 @@ class _TodayState extends State<Today> {
                           ),
                         ),
                       ),
-                      TextButton.icon(
-                        onPressed: controls,
-                        icon: const Icon(Icons.tune_rounded, size: 18),
-                        label: const Text('Simulated sync'),
-                      ),
+                      if (MediaQuery.textScalerOf(c).scale(14) > 18)
+                        IconButton(
+                          onPressed: controls,
+                          tooltip: 'Simulated sync',
+                          icon: const Icon(Icons.tune_rounded, color: green),
+                        )
+                      else
+                        TextButton.icon(
+                          onPressed: controls,
+                          icon: const Icon(Icons.tune_rounded, size: 18),
+                          label: const Text('Simulated sync'),
+                        ),
                     ],
                   ),
                 ),

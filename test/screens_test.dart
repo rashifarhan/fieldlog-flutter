@@ -64,6 +64,9 @@ void main() {
     });
     final db = FaultStore();
     await launch(t, db);
+    final sync = find.byTooltip('Simulated sync');
+    expect(sync, findsOneWidget);
+    expect(t.getRect(sync).right, lessThanOrEqualTo(320));
     await press(t, 'Log visit');
     await press(t, 'Save visit');
     expect(find.text('Enter the shop name'), findsOneWidget);
