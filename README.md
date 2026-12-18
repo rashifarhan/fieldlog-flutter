@@ -2,7 +2,7 @@
 
 A Flutter app for recording shop visits when the signal comes and goes. The agent sees **Visit saved on this phone** after the local transaction commits. **Synced** appears only after the simulated service confirms the complete visit and the app saves the receipt.
 
-[Watch the 72-second walkthrough](walkthrough/fieldlog-walkthrough.mp4) · [Verification](docs/verification.md) · [Design decisions](docs/decisions.md)
+[72-second walkthrough](walkthrough/fieldlog-walkthrough.mp4) · [Download MP4](https://github.com/rashifarhan/fieldlog-flutter/raw/refs/heads/main/walkthrough/fieldlog-walkthrough.mp4) · [Verification](docs/verification.md) · [Design decisions](docs/decisions.md)
 
 ## Run
 
@@ -39,7 +39,7 @@ flutter test
 flutter test integration_test/visit_flow_test.dart -d <device-id>
 ```
 
-Regenerate the database code after schema changes with `dart run build_runner build`. The [CI workflow](.github/workflows/ci.yml) checks formatting, analysis, tests and a debug Android build. See [what ran locally](docs/verification.md) for platform limitations.
+Regenerate the database code after schema changes with `dart run build_runner build`. The [GitHub Actions run](https://github.com/rashifarhan/fieldlog-flutter/actions/runs/50332456426) passed formatting, analysis and all 26 tests, then built the Android debug APK. See the [verification log](docs/verification.md) for the restart check and remaining device tests.
 
 ## What I would change first
 
@@ -47,4 +47,4 @@ I would replace the simulator with an authenticated HTTPS service. It must persi
 
 ## Development
 
-I used Codex to plan the work, implement the app, generate failure cases and review the results. [Build order](docs/implementation-plan.md) covers the main steps. Local coding and checks took roughly half an hour of active work in two sessions, excluding the pause between sessions, planning and publication. The device build and physical interruption checks remain open.
+I used Codex to plan the work, implement the app, generate failure cases and review the results. [Build order](docs/implementation-plan.md) covers the main steps. The initial implementation and local checks took about half an hour. I spent additional time verifying restart recovery and fixing a large-text layout issue caught by CI. I haven’t verified a native device launch or camera permissions yet.
